@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Life Care Hospital | Advanced Healthcare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #0f4c81;     /* Deep Trusting Blue */
+            --accent-color: #20c997;      /* Clean Medical Teal */
+            --dark-color: #1a2530;        /* Modern Slate Black */
+            --light-bg: #f8f9fa;          /* Crisp Off-White */
+            --emergency-color: #dc3545;  /* Alert Red */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-color);
+            background-color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navbar Customization */
+        .navbar {
+            background: rgba(15, 76, 129, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 85vh;
+            background: linear-gradient(rgba(15, 76, 129, 0.85), rgba(26, 37, 48, 0.9)),
+                        url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1600') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #e2e8f0;
+            font-weight: 300;
+        }
+
+        /* Section Global Settings */
+        section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            color: var(--primary-color);
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Department Cards */
+        .department-card {
+            text-align: center;
+            padding: 40px 30px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid rgba(0,0,0,0.05);
+            background: #fff;
+            border-radius: 16px;
+        }
+
+        .department-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08) !important;
+            border-color: transparent;
+        }
+
+        .department-card i {
+            font-size: 48px;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            background: rgba(15, 76, 129, 0.05);
+            width: 90px;
+            height: 90px;
+            line-height: 90px;
+            border-radius: 50%;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .department-card:hover i {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        .department-card h4 {
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        /* Doctor Cards */
+        .doctor-card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            background: #fff;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+        }
+
+        .doctor-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 320px;
+            background-color: #eaeaea;
+        }
+
+        .doctor-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        .doctor-card .card-body {
+            padding: 30px 25px;
+        }
+
+        /* Forms UI Customization */
+        .form-control, .form-select {
+            padding: 14px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background-color: #fdfdfd;
+        }
+
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 4px rgba(20, 201, 151, 0.15);
+            border-color: var(--accent-color);
+            background-color: #fff;
+        }
+
+        /* Emergency Section */
+        .emergency {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .emergency i {
+            font-size: 70px;
+            opacity: 0.9;
+        }
+
+        /* Buttons Styling */
+        .btn {
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #0b3a63;
+            border-color: #0b3a63;
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        /* Footer Customization */
+        footer {
+            background: var(--dark-color);
+            color: #a0aec0;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        footer h4 {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .social a {
+            color: #a0aec0;
+            margin: 0 12px;
+            font-size: 22px;
+            transition: color 0.3s ease;
+        }
+
+        .social a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            .hero {
+                text-align: center;
+                min-height: auto;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fas fa-layer-group me-2 text-info"></i> Life Care Hospital
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#departments">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#doctors">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#appointment">Appointment</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="#emergency" class="btn btn-danger px-4">Emergency</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <span class="badge bg-info text-dark mb-3 px-3 py-2 fw-semibold">24/7 Premium Medical Care</span>
+                    <h1>Your Health Is Our Absolute Priority</h1>
+                    <p class="my-4">
+                        Life Care Hospital provides highly advanced healthcare facilities, globally experienced specialists, rapid emergency response infrastructure, and patient-centered treatment programs.
+                    </p>
+                    <div class="mt-4">
+                        <a href="#appointment" class="btn btn-primary btn-lg me-3 shadow-sm">Book Appointment</a>
+                        <a href="#emergency" class="btn btn-outline-light btn-lg">Emergency Help</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Life Care Hospital</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <p class="lead text-muted lh-base">
+                        Life Care Hospital is a premier multi-specialty healthcare institution offering world-class medical services. Backed by highly qualified doctors, a compassionate nursing team, and state-of-the-art diagnostic and clinical facilities, we ensure your healing journey is seamless and safe.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light" id="departments">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Medical Departments</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card department-card shadow-sm">
+                        <i class="fas fa-heartbeat"></i>
+                        <h4>Cardiology</h4>
+                        <p class="text-muted mb-0">Heart & Vascular Care</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card department-card shadow-sm">
+                        <i class="fas fa-brain"></i>
+                        <h4>Neurology</h4>
+                        <p class="text-muted mb-0">Brain & Nervous System</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card department-card shadow-sm">
+                        <i class="fas fa-bone"></i>
+                        <h4>Orthopedics</h4>
+                        <p class="text-muted mb-0">Bone & Joint Surgery</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card department-card shadow-sm">
+                        <i class="fas fa-baby"></i>
+                        <h4>Pediatrics</h4>
+                        <p class="text-muted mb-0">Child Healthcare</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Experienced Specialists</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card doctor-card shadow-sm">
+                        <div class="doctor-image-wrapper">
+                            <img src="C:\Users\CCLab\Documents\Hospital management website\specilist.jpeg" alt="Dr. Rajesh Sharma" class="card-img-top">
+                        </div>
+                        <div class="card-body text-center">
+                            <h4 class="mb-1 fw-bold">Dr. Rajesh Sharma</h4>
+                            <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2 rounded-pill fs-6">Cardiologist</span>
+                            <p class="text-muted small"><i class="fas fa-award me-1"></i> 15+ Years Experience</p>
+                            <button class="btn btn-outline-primary btn-sm w-100 mt-2">View Full Profile</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card doctor-card shadow-sm">
+                        <div class="doctor-image-wrapper">
+                            <img src="C:\Users\CCLab\Documents\Hospital management website\Doctor1.jpeg" alt="Dr. Priya Mehta" class="card-img-top">
+                        </div>
+                        <div class="card-body text-center">
+                            <h4 class="mb-1 fw-bold">Dr. Amit Mehta</h4>
+                            <span class="badge bg-success-subtle text-success mb-3 px-3 py-2 rounded-pill fs-6">Neurologist</span>
+                            <p class="text-muted small"><i class="fas fa-award me-1"></i> 12+ Years Experience</p>
+                            <button class="btn btn-outline-primary btn-sm w-100 mt-2">View Full Profile</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card doctor-card shadow-sm">
+                        <div class="doctor-image-wrapper">
+                            <img src="C:\Users\CCLab\Documents\Hospital management website\doctor2.jpeg" alt="Dr. Amit Verma" class="card-img-top">
+                        </div>
+                        <div class="card-body text-center">
+                            <h4 class="mb-1 fw-bold">Dr. Priya Verma</h4>
+                            <span class="badge bg-danger-subtle text-danger mb-3 px-3 py-2 rounded-pill fs-6">Orthopedic Surgeon</span>
+                            <p class="text-muted small"><i class="fas fa-award me-1"></i> 18+ Years Experience</p>
+                            <button class="btn btn-outline-primary btn-sm w-100 mt-2">View Full Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light" id="appointment">
+        <div class="container">
+            <div class="section-title">
+                <h2>Book Digital Appointment</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <form class="shadow-lg p-5 bg-white rounded-4 border-0">
+                        <div class="row g-3">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label fw-medium small text-muted">Full Name</label>
+                                <input type="text" class="form-control" placeholder="John Doe" required>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label fw-medium small text-muted">Phone Number</label>
+                                <input type="tel" class="form-control" placeholder="+91 XXXXX XXXXX" required>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label fw-medium small text-muted">Email Address</label>
+                                <input type="email" class="form-control" placeholder="name@example.com">
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label fw-medium small text-muted">Select Department</label>
+                                <select class="form-select">
+                                    <option selected disabled>Choose option...</option>
+                                    <option>Cardiology</option>
+                                    <option>Neurology</option>
+                                    <option>Orthopedics</option>
+                                    <option>Pediatrics</option>
+                                </select>
+                            </div>
+                            <div class="col-md-12 mb-2">
+                                <label class="form-label fw-medium small text-muted">Preferred Date</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label fw-medium small text-muted">Add short description message (Optional)</label>
+                                <textarea rows="4" class="form-control" placeholder="Describe symptoms briefly..."></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-3 mt-2 shadow-sm fs-5">Submit Secure Appointment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="emergency text-center" id="emergency">
+        <div class="container">
+            <i class="fas fa-ambulance mb-3"></i>
+            <h2 class="display-5 fw-bold mb-2">24/7 CritiCare Emergency Services</h2>
+            <p class="lead text-white-50 mb-4">Immediate Emergency Response Trauma Team On Duty Standby</p>
+            <h1 class="display-3 fw-bold tracking-tight mb-4">+91 98765 43210</h1>
+            <a href="tel:+919876543210" class="btn btn-light btn-lg px-5 shadow-sm text-danger fw-bold">
+                <i class="fas fa-phone-alt me-2"></i> Call Ambulance Now
+            </a>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us & Directions</h2>
+            </div>
+            <div class="row g-5 align-items-center">
+                <div class="col-md-6">
+                    <h3 class="fw-bold mb-4">Hospital Information Desk</h3>
+                    <div class="d-flex align-items-start mb-4">
+                        <div class="bg-primary-subtle text-primary p-3 rounded-3 me-3">
+                            <i class="fas fa-map-marker-alt fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-semibold mb-1">Our Location</h5>
+                            <p class="text-muted mb-0">123 Medical Street, Nagpur, Maharashtra, India</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start mb-4">
+                        <div class="bg-primary-subtle text-primary p-3 rounded-3 me-3">
+                            <i class="fas fa-phone fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-semibold mb-1">Phone Line</h5>
+                            <p class="text-muted mb-0">+91 98765 43210 / 0712-2554433</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start">
+                        <div class="bg-primary-subtle text-primary p-3 rounded-3 me-3">
+                            <i class="fas fa-envelope fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-semibold mb-1">Email Correspondence</h5>
+                            <p class="text-muted mb-0">info@lifecarehospital.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="bg-light p-4 rounded-4 shadow-sm border">
+                        <h4 class="fw-bold mb-3">Leave a Digital Message</h4>
+                        <form>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Your Name">
+                            </div>
+                            <div class="mb-3">
+                                <input type="email" class="form-control" placeholder="Email Address">
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="4" placeholder="Your Message Here..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Send Message Securely</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-5 text-center">
+        <div class="container text-center">
+            <h4 class="mb-2">Life Care Hospital</h4>
+            <p class="text-muted mb-4">Providing High Quality Responsive Healthcare With True Compassion</p>
+            <div class="social mb-4">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <hr class="border-secondary opacity-25">
+            <p class="mb-0 small text-muted">
+                &copy; 2026 Life Care Hospital. All Rights Reserved. Designed for Excellence.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
